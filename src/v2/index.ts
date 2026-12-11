@@ -174,7 +174,11 @@ class Adapter {
     const { registration, sources, diagnostics } = loadRegistration(process.env, directory, this.ctx.location.project?.directory ?? directory);
     for (const line of diagnostics) this.log(line);
     if (!registration) return;
-    const hooks = createHooks(registration, this.ctx.app.version, capabilities, gaps);
+    const hooks = createHooks(registration, this.ctx.app.version, capabilities, gaps, {
+      onRedirect: (url, context) => {
+        this.log(`OAuth login required for ${context.backendId ?? context.url}: ${url.href}`);
+      },
+    });
     await hooks.initialized;
     for (const issue of hooks.initializationDiagnostics ?? []) this.log(`initialization: ${describe(issue)}`);
     this.hooks = hooks;
