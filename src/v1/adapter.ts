@@ -104,7 +104,11 @@ export class Adapter {
       this.log("debug", "no hooks.json registration found; nothing is delivered");
       return;
     }
-    const hooks = createHooks(registration, await this.#version(), capabilities, gaps);
+    const hooks = createHooks(registration, await this.#version(), capabilities, gaps, {
+      onRedirect: (url, context) => {
+        this.notify(`OAuth login required for ${context.backendId ?? context.url}: ${url.href}`);
+      },
+    });
     await hooks.initialized;
     for (const issue of hooks.initializationDiagnostics ?? []) this.log("warn", `initialization: ${describe(issue)}`);
     this.hooks = hooks;
