@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/agenthooksprotocol/adapter-opencode/compare/v0.2.0...v0.3.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **oauth:** align OAuth with MCP SDK on agenthooksprotocol 0.18.0 ([#5](https://github.com/agenthooksprotocol/adapter-opencode/issues/5))
+
+### Features
+
+* **oauth:** align OAuth with MCP SDK on agenthooksprotocol 0.18.0 ([#5](https://github.com/agenthooksprotocol/adapter-opencode/issues/5)) ([50c0376](https://github.com/agenthooksprotocol/adapter-opencode/commit/50c03769a0a5409f7057d938a8f9543c26dca31b))
+
 ## [0.2.0](https://github.com/agenthooksprotocol/adapter-opencode/compare/v0.1.0...v0.2.0) (2026-11-17)
 
 
